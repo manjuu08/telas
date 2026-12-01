@@ -39,7 +39,7 @@ SHA-256 checksums are in the release notes.
 
 | Tab | Features |
 |---|---|
-| **Home** | Upcoming assignments, PC reservations and today's classes. Tools: bus crowding, PC reservation (seat map), 蔦友館 cafeteria menu, faculty directory, library, My Way, and the university's AI chatbot |
+| **Home** | Upcoming assignments, PC reservations and today's classes. Tools: bus crowding, PC reservation (seat map), 蔦友館 cafeteria menu, faculty directory, library, My Way, the university's AI chatbot, and the download center |
 | **Timetable** | Week / month view, rooms, cancelled and make-up classes, room changes, assignment due dates |
 | **LMS** | Preview and bulk-download course materials (optionally as a ZIP), lecture videos, quizzes, assignment submission |
 | **CampusSquare** | Grades, GPA, graduation requirements, attendance, course search |
