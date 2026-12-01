@@ -88,9 +88,9 @@ SHA-256 はリリースの説明にあります。
 
 | ページ | 内容 |
 |---|---|
-| `/bus` | 八王子キャンパスのバス停混雑状況（3 方面、60 秒ごとに更新、7:00〜22:00） |
-| `/choyukan` | 蔦友館食堂の週間メニュー |
-| `/teachers` | 八王子キャンパスの教員一覧（検索できます） |
+| [/bus](https://telas.manjuu.net/bus) | 八王子キャンパスのバス停混雑状況（3 方面、60 秒ごとに更新、7:00〜22:00） |
+| [/choyukan](https://telas.manjuu.net/choyukan) | 蔦友館食堂の週間メニュー |
+| [/teachers](https://telas.manjuu.net/teachers) | 八王子キャンパスの教員一覧（検索できます） |
 
 ## プライバシー
 

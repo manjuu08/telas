@@ -88,9 +88,9 @@ The app needs your student ID, password and the **secret key** for two-step veri
 
 | Page | Content |
 |---|---|
-| `/bus` | Crowding at the Hachioji campus bus stops (three directions, updated every 60 seconds, 7:00–22:00) |
-| `/choyukan` | Weekly menu of the 蔦友館 cafeteria |
-| `/teachers` | Searchable faculty directory for the Hachioji campus |
+| [/bus](https://telas.manjuu.net/bus) | Crowding at the Hachioji campus bus stops (three directions, updated every 60 seconds, 7:00–22:00) |
+| [/choyukan](https://telas.manjuu.net/choyukan) | Weekly menu of the 蔦友館 cafeteria |
+| [/teachers](https://telas.manjuu.net/teachers) | Searchable faculty directory for the Hachioji campus |
 
 ## Privacy
 

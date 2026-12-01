@@ -88,9 +88,9 @@ App 需要学籍番号、密码和二次验证的**密钥**。密钥这样取：
 
 | 页面 | 内容 |
 |---|---|
-| `/bus` | 八王子校区公交站的拥挤情况（三个方向，每 60 秒更新，7:00〜22:00） |
-| `/choyukan` | 蔦友館食堂的每周菜单 |
-| `/teachers` | 八王子校区教员一览，可搜索 |
+| [/bus](https://telas.manjuu.net/bus) | 八王子校区公交站的拥挤情况（三个方向，每 60 秒更新，7:00〜22:00） |
+| [/choyukan](https://telas.manjuu.net/choyukan) | 蔦友館食堂的每周菜单 |
+| [/teachers](https://telas.manjuu.net/teachers) | 八王子校区教员一览，可搜索 |
 
 ## 隐私
 
