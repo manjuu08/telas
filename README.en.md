@@ -39,11 +39,11 @@ SHA-256 checksums are in the release notes.
 
 | Tab | Features |
 |---|---|
-| **Home** | Upcoming assignments, PC reservations and today's classes. Tools: bus crowding, PC reservation (seat map), 蔦友館 cafeteria menu, faculty directory, library, My Way, the university's AI chatbot, and the download center |
-| **Timetable** | Week / month view, rooms, cancelled and make-up classes, room changes, assignment due dates |
-| **LMS** | Preview and bulk-download course materials (optionally as a ZIP), lecture videos, quizzes, assignment submission |
+| **Home** | Upcoming assignments, PC reservations, T-Day to-dos (add, complete) and today's classes. Tools: bus crowding, PC reservation (seat map), 蔦友館 cafeteria menu, faculty directory, library, My Way, the university's AI chatbot, and the download center |
+| **Timetable** | Week / month view from T-Day: rooms, cancelled and make-up classes, room changes, intensive courses, the university calendar (course registration periods and so on), your own events, assignment due dates |
+| **LMS** | Preview and bulk-download course materials (optionally as a ZIP), lecture videos, quizzes, assignment submission, a list of unsubmitted work |
 | **CampusSquare** | Grades, GPA, graduation requirements, attendance, course search |
-| **News** | LMS announcements, assignments, bulletin board |
+| **News** | CampusSquare bulletins and LMS announcements (filter, search, mark all as read) |
 
 The main features are the same on both platforms. The interface is available in Japanese, English and Chinese, with light and dark themes. Content you have opened is saved and shown first the next time.
 
@@ -83,6 +83,7 @@ The app needs your student ID, password and the **secret key** for two-step veri
 1. Open the [unified authentication settings](https://teikyo.ex-tic.com/idm/user/mfa_setting), remove アプリ認証 (app authentication) and set it up again.
 2. Tap シークレットキーをコピー (copy secret key) and paste the key into the app's sign-in screen.
 3. The old key stops working, so register the new one in your authenticator app too.
+4. Then sign in to **T-Day** with your university Google account (once). The timetable, calendar, to-dos and notices come from it.
 
 ## Website
 
@@ -95,6 +96,7 @@ The app needs your student ID, password and the **secret key** for two-step veri
 ## Privacy
 
 - Your student ID, password and secret key are stored only on your device (iOS Keychain / encrypted with Android Keystore). The ID and password are used only to sign in to university systems and services the university uses (LMS, unified authentication, library, and Ist-Reserve for PC reservations). The secret key generates codes on your device and is never sent.
+- You sign in to T-Day on Google's own page. The app keeps only the T-Day tokens, encrypted on your device in the same way, and removes them when you sign out. Changes to to-dos, events and read status apply to T-Day.
 - The app reads grades, timetables, assignments and so on directly from the university's systems, not through the author's servers.
 - **Exceptions**: bus, menu and faculty data come from the author's servers, and the userscript checks for updates there. These requests carry no account information, but as with any website, the server can see your IP address.
 
