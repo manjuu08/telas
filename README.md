@@ -1,109 +1,188 @@
-# TELAS（TEikyo Life & Academic Support）
+<p align="center">
+  <img src="https://telas.manjuu.net/icon-192.png" width="96" alt="TELAS">
+</p>
 
-帝京大学 LMS（Blackboard Ultra）用的工具集：网站、油猴脚本、iOS App、Android App。
-这个仓库只放 **App 的安装包**（[Releases](https://github.com/manjuu08/telas/releases)）和说明，源代码不公开。
+<h1 align="center">TELAS</h1>
 
-> **非官方工具**，和帝京大学、Anthology（Blackboard）都没有关系。用的是学校网站自己调用的内部接口，学校那边改版后可能失效。请在遵守学校 IT 使用规定的前提下使用。
-> 脚本和 App 都只在你自己的设备上运行，用你自己的账号登录学校的网站，作者收不到任何数据。
+<p align="center">
+  <b>TEikyo Life &amp; Academic Support</b><br>
+  大学生活を、ひとつに。
+</p>
 
-| | 地址 / 下载 | 版本 |
-|---|---|---|
-| 网站 | <https://telas.manjuu.net> | — |
-| 油猴脚本 | <https://telas.manjuu.net/teikyo-bb.user.js>（本仓库和 Releases 里也有 `teikyo-bb.user.js`） | 1.0 |
-| iOS App | [Releases](https://github.com/manjuu08/telas/releases/latest) 的 `TELAS-<版本>.ipa` | 1.0 |
-| Android App | [Releases](https://github.com/manjuu08/telas/releases/latest) 的 `TELAS-<版本>.apk` | 1.0 |
+<p align="center">
+  <a href="https://github.com/manjuu08/telas/releases/latest"><img src="https://img.shields.io/github/v/release/manjuu08/telas" alt="最新版本"></a>
+  <img src="https://img.shields.io/badge/iOS-16%2B-black" alt="iOS 16+">
+  <img src="https://img.shields.io/badge/Android-8.0%2B-3ddc84" alt="Android 8.0+">
+</p>
 
-[日本語](#日本語)
+<p align="center">
+  <a href="#中文">中文</a> · <a href="#日本語">日本語</a> · <a href="https://telas.manjuu.net">telas.manjuu.net</a>
+</p>
 
 ---
 
-## 网站 telas.manjuu.net
+## 中文
 
-不用登录，打开就能看。右上角的「メニュー」切换页面。
+给帝京大学学生用的非官方 App：课表、LMS、成绩、公告、图书馆、PC 预约放在一起。另有油猴脚本和网站。
+
+> **非官方工具**，和帝京大学、Anthology（Blackboard）没有关系。用的是学校网站自己的内部接口，学校改版后可能失效。请遵守学校的 IT 使用规定。
+
+### 下载
+
+| | 下载 | 要求 |
+|---|---|---|
+| **iOS App** | [最新 Release](https://github.com/manjuu08/telas/releases/latest) 的 `.ipa` | iOS / iPadOS 16 以上，需要侧载 |
+| **Android App** | [最新 Release](https://github.com/manjuu08/telas/releases/latest) 的 `.apk` | Android 8.0 以上 |
+| **油猴脚本** | [teikyo-bb.user.js](https://telas.manjuu.net/teikyo-bb.user.js) | Tampermonkey / Violentmonkey（电脑）、Userscripts（Safari） |
+| **网站** | [telas.manjuu.net](https://telas.manjuu.net) | 不用登录 |
+
+SHA-256 校验值在 Release 说明里，更新内容见 [CHANGELOG](CHANGELOG.md)。
+
+### App 能做什么
+
+| 页面 | 功能 |
+|---|---|
+| **ホーム** | 快截止的作业、PC 预约、今天的课；工具：公交拥挤、PC 预约（座位图）、蔦友館菜单、教员一览、图书馆、My Way、学校的 AI 聊天机器人 |
+| **時間割** | 周 / 月视图，教室、休讲、补讲、教室变更，作业截止日 |
+| **LMS** | 课程资料预览和批量下载（可打包 ZIP）、讲义视频、問題演習、作业提交 |
+| **CampusSquare** | 成绩、GPA、毕业要件、出席记录、科目检索 |
+| **お知らせ** | LMS 公告、作业、掲示板 |
+
+两个平台的主要功能相同，支持日本語 / English / 中文、浅色 / 深色。读过的内容会保存，下次打开先显示上次的内容。
+
+图书馆的预约和续借目前要在 OPAC 网页上操作。
+
+### 安装
+
+<details>
+<summary><b>iOS</b></summary>
+
+1. 下载 `.ipa`。它没有签名，要用 **Sideloadly**（电脑 + USB）或 **AltStore / SideStore** 以自己的 Apple ID 签名安装。
+2. 在「设置 → 隐私与安全性」里打开开发者模式。
+3. 免费 Apple ID 签名的 App 7 天后过期，要重新签（AltStore 可以自动续签）。
+
+</details>
+
+<details>
+<summary><b>Android</b></summary>
+
+下载 `.apk` 并打开，按提示允许「安装未知应用」。新版本可以直接覆盖安装，数据保留。
+
+</details>
+
+<details>
+<summary><b>油猴脚本</b></summary>
+
+1. 电脑装 Tampermonkey 或 Violentmonkey；iPhone / iPad / Mac 的 Safari 装 Userscripts。
+2. 打开 <https://telas.manjuu.net/teikyo-bb.user.js> 安装，之后自动更新。
+3. 打开 LMS，左侧菜单和课程卡片的 ★ 旁边会多出下载按钮：按学期选课，批量下载资料，可打包 ZIP；讲义视频可以在播放页下载 MP4。
+
+</details>
+
+### 登录
+
+App 需要学籍番号、密码和二次验证的**密钥**。密钥这样取：
+
+1. 打开[统合认证设置](https://teikyo.ex-tic.com/idm/user/mfa_setting)，解除「アプリ認証」后重新设置。
+2. 点「シークレットキーをコピー」，粘贴到 App 的登录画面。
+3. 旧密钥会失效，所以你的验证器 App 也要登记新的。
+
+### 网站
 
 | 页面 | 内容 |
 |---|---|
-| [首页](https://telas.manjuu.net/) | 下载页：iPhone・iPad App（.ipa）、Android App（.apk）、油猴脚本，按下就开始下载，并显示安装步骤 |
-| [/bus](https://telas.manjuu.net/bus) | **公交站拥挤情况**：八王子校区公交站三个方向（往聖蹟桜ヶ丘站・高幡不動站・多摩中心站）的摄像头图像，每 60 秒自动刷新。22:00〜7:00 是服务时间外 |
-| [/choyukan](https://telas.manjuu.net/choyukan) | **蔦友館菜单**：八王子校区蔦友館食堂的每周菜单（各餐厅、各套餐的每日菜单和价格，以及朝食的说明），来自 T-Day 的链接集，有新菜单会自动换上。点图片放大 |
-| [/teachers](https://telas.manjuu.net/teachers) | **教员一览（八王子）**：八王子校区 766 位教员的姓名、所属、邮箱、Office Hour、研究室（来自 T-Day 的教员一览，2026-11-21 时）。可以按姓名・所属・研究室・邮箱搜索，按所属筛选 |
+| [/bus](https://telas.manjuu.net/bus) | 八王子校区公交站的拥挤情况（三个方向，每 60 秒更新，7:00〜22:00） |
+| [/choyukan](https://telas.manjuu.net/choyukan) | 蔦友館食堂的每周菜单 |
+| [/teachers](https://telas.manjuu.net/teachers) | 八王子校区教员一览，可搜索 |
 
-界面有日本語 / English / 中文，跟随浏览器的语言；浅色 / 深色跟随系统。
+### 隐私
 
----
+- 学籍番号、密码、密钥只保存在你的设备上（iOS 钥匙串 / Android Keystore 加密），只用于登录学校的系统和学校采用的服务（LMS、统合认证、图书馆、PC 预约的 Ist-Reserve）。密钥只在本机生成验证码，不发送。
+- 成绩、课表、作业等由 App 直接从学校的系统读取，不经过作者的服务器。
+- **例外**：公交、菜单、教员一览来自 `telas.manjuu.net` 和 `bus.manjuu.net`，脚本的安装和更新检查也连 `telas.manjuu.net`。这些请求不带账号信息，但和访问普通网站一样，服务器能看到 IP 地址。
 
-## 油猴脚本
-
-装在浏览器里，打开 LMS 后左侧菜单多出「一括ダウンロード」，课程一览里每张课程卡片的 ★ 旁边也多一个下载按钮。
-
-**安装**：电脑装 Tampermonkey 或 Violentmonkey，iPhone / iPad / Mac 的 Safari 装 Userscripts，然后打开 <https://telas.manjuu.net/teikyo-bb.user.js> 安装（步骤见[首页](https://telas.manjuu.net/)）。之后自动更新；有新版本时左侧的 TELAS 项会出现红点。
-
-- **一括ダウンロード**
-  - 按学期选课程，扫描课程内容（文件夹、文件、附件、正文里的链接），勾选后批量下载；可以打包成一个 ZIP（iOS 默认打包）。
-  - 每一项显示说明文字；可以显示已归档的课程。
-  - 讲义视频（Mediasite）：列表里有「打开」链接，在播放页上可以直接下载 MP4。
-  - 课程卡片上的下载按钮：直接选好那门课并开始扫描。
-- 日本語 / English / 中文，浅色 / 深色。
-
----
-
-## iOS App
-
-原生 App（SwiftUI，**iOS 16 以上**，iPhone / iPad），不是网页套壳：App 自己登录 LMS 和 Campus Square、直接调用接口。
-
-| 标签页 | 内容 |
-|---|---|
-| ホーム | 最近的事项（快截止且没交的作业、有效的 PC 预约）；公交拥挤（三个方向的摄像头）；PC 预约（Ist-Reserve：当天的コマ，座位图上按コマ上色、双指放大，点空座确认预约、可以取消）；蔦友館菜单；教员一览（八王子，可搜索、按所属筛选）；图书馆（见下）；My Way（T-Day，在 App 内的 Safari 打开）——这六个工具排成 3×2；今天的课 |
-| 時間割 | 右上角切换周 / 月。周：Campus Square「休講・補講・教室変更参照」的课表（教室、教员、休讲・补讲・教室变更用颜色区分），左右滑换周。月：有课的日子和有作业截止的日子做标记，点日期看当天 |
-| LMS | 按学期选课 → 课程内容 → 点文件下载并预览；已下载的文件左滑删除或分享；多选 / 全部下载、ZIP；讲义视频；「問題演習」（作答次数、开始 / 继续、作业说明、原生作答、复制给 AI、文本 / 文件 / 照片提交、把课程资料分享给 AI、交卷） |
-| CampusSquare | 成绩（科目别，可按评价排序，导出 CSV）、学期别 GPA、毕业要件、出席（每次课的出欠和打刻时刻，可切换年度）、科目检索（时间割检索，带シラバス链接） |
-| お知らせ | LMS 公告、作业（按截止排序）、Campus Square 掲示板（按日期新→旧，可搜索，附件在 App 里打开） |
-| 設定 | 外观（跟随系统 / 浅色 / 深色）、头像（直接改 LMS 的头像）、账号、二次验证的密钥、保存位置、语言、已归档课程、AI 的网址 |
-
-- 登录：学籍番号、密码，以及二次验证的**密钥**（只存在本机的钥匙串里）。Campus Square 用同一个账号以学生身份登录，验证码由密钥自动生成。
-- 密钥的获取方法：打开 <https://teikyo.ex-tic.com/idm/user/mfa_setting>（统合认证设置）→ 先解除「アプリ認証」再重新设置 → 点「シークレットキーをコピー」→ 粘贴到登录画面。重新设置后旧的密钥失效，验证器 App 也要登记新的。
-- 下载的文件默认在「文件」App →「我的 iPhone」→ TELAS，按「课程 / 文件夹 / 文件名」存放；设置里可以换成别的文件夹。
-- **图书馆**（ホーム的「図書館」格子，读的是图书馆 OPAC opac.teikyo-u.ac.jp）：
-  - 蔵書検索（书名・作者・关键词，可以继续读下一页）；不搜索时显示貸出ランキング / アクセスランキング。列表和书页都显示封面（没有 ISBN 的书显示书的图标）。
-  - 点一本书：所有馆藏（所蔵館・配置場所・請求記号・状態，贷出中的显示返却予定日和予约数）和书目详情；「OPAC で開く」去网页预约。
-  - 貸出履歴：用和 LMS 相同的学籍番号・密码登录图书馆（「統合認証IDをお持ちでない方」，不走统合认证），列出借过的书（带封面）；点一条打开那本书（封面、馆藏、书目详情）。
-  - 电子图书馆（Teikyo Digital Library）：在浏览器打开。
-  - 借着的书的列表、续借、预约还要在 OPAC 网页上操作。
-- 读过的内容（课程、文件列表、公告和作业、成绩、出席、课表、掲示板）会保存，下次打开先显示上次的内容，同时在后台更新。
-
-**安装**：IPA 没有签名，用 **Sideloadly**（电脑 + USB）或 **AltStore / SideStore** 以自己的 Apple ID 签名安装。免费 Apple ID 签名的 App 7 天后过期，要重新签（AltStore 可以自动续签）。iOS 16 以后要在「设置 → 隐私与安全性」里打开开发者模式。
-
----
-
-## Android App
-
-原生 App（Jetpack Compose，**Android 8.0 以上**），功能和 iOS 版相同：ホーム（最近的事项、公交拥挤、PC 预约、蔦友館菜单、教员一览、图书馆、My Way、今天的课）、時間割、LMS（课程内容、下载、問題演習）、CampusSquare（成绩・GPA・毕业要件・出席・科目检索）、お知らせ（公告、作业、掲示板）、设置（外观、语言、账号、二次验证的密钥、保存位置、已归档课程、AI 的网址）。登录同样需要学籍番号、密码和二次验证的密钥（取法同上）。
-
-- 保存位置：设置里选一个文件夹后，下载的资料和讲义视频也会复制到那里；App 里的「下载的文件」随时都能打开。
-
-- 账号用 Android Keystore 的密钥加密后保存在本机，不进备份。
-- **安装**：下载 APK 打开，按提示允许「安装未知应用」。每个版本用同一个签名，新版本可以直接覆盖安装，数据保留。
-
----
-
-## 版本记录
-
-| 日期 | 内容 |
-|---|---|
-| 2026-11-26 | iOS App、Android App、油猴脚本的版本号统一改为 1.0（内容包含之前 1.1 的全部更新）。新增：问题演习支持数值题（Android）；My Way 不用再点「ログイン」，Android 在 App 内打开；iOS 滑动删除键为红色、深色模式图标改为黑底。油猴脚本也放进本仓库和 Releases。已装 1.1 脚本的不会自动降到 1.0，要重新打开安装地址安装 |
-| 2026-11-24 | App 1.1 更新（版本号不变）：主页工具 3×2、加 My Way；贷出履历带封面；时间割月显示加「最终更新」和刷新、左右滑动；Android 时间割更紧凑（一打开就看到 1〜5 限）、公告标签不换行、「未提出のみ」加大、PC 预约地图可以拖动 |
-| 2026-11-23 | 油猴脚本 1.1：只保留一括下载，课程卡片 ★ 旁边加下载按钮；問題演習、お知らせ・課題、自動ログイン删除（App 里仍有問題演習和公告・作业） |
-| 2026-11-23 | App 1.1：ホーム加「図書館」（蔵書検索、贷出 / 访问排行、馆藏和状态、贷出履历、电子图书馆链接） |
-| 2026-11-22 | 首次发布 1.0：iOS App、Android App、油猴脚本；网站 telas.manjuu.net（下载页、/bus、/choyukan、/teachers） |
+这个仓库只放安装包和说明，源代码不公开。
 
 ---
 
 ## 日本語
 
-帝京大学 LMS（Blackboard Ultra）のためのツール群です。このリポジトリには **アプリのインストールファイル**（[Releases](https://github.com/manjuu08/telas/releases)）と説明だけを置いています（ソースコードは非公開）。非公式ツールで、帝京大学・Anthology（Blackboard）とは関係ありません。
+帝京大学の学生のための非公式アプリです。時間割・LMS・成績・お知らせ・図書館・PC 予約をひとつにまとめました。ユーザースクリプトと Web サイトもあります。
 
-- **Web サイト** <https://telas.manjuu.net>：トップはダウンロードページ（.ipa・.apk・スクリプト）。右上のメニューから バス停混雑状況（`/bus`）・蔦友館 メニュー（`/choyukan`）・教員一覧（八王子、`/teachers`）。
-- **ユーザースクリプト**（1.0）：LMS に一括ダウンロードを追加（左メニューと、各コースカードの ★ の隣のボタン）。Tampermonkey / Violentmonkey（PC）、Safari の Userscripts（iPhone / iPad / Mac）。
-- **iOS アプリ**（1.0、iOS 16 以上）：ホーム（直近の予定・バス混雑・PC 予約・蔦友館メニュー・教員一覧・図書館・My Way・今日の授業）、時間割、LMS（教材・問題演習）、CampusSquare（成績・GPA・卒業要件・出席・科目検索）、お知らせ（お知らせ・課題・掲示板）。IPA は署名なしなので Sideloadly / AltStore などでサイドロードしてください。
-- **図書館**：OPAC の蔵書検索・貸出 / アクセスランキング（表紙つき）・所蔵と状態・貸出履歴（LMS と同じ学籍番号・パスワードでログイン、統合認証は使いません。押すとその本を表示）・電子図書館へのリンク。予約・延長は OPAC の Web ページで。
-- **Android アプリ**（1.0、Android 8.0 以上）：iOS 版と同じ機能。APK を開いて「提供元不明のアプリ」を許可してインストール。新しい版は上書きインストールできます。
+> **非公式ツール**です。帝京大学・Anthology（Blackboard）とは関係ありません。大学サイトの内部 API を使っているため、サイトの変更で動かなくなることがあります。大学の IT 利用規程を守ってご利用ください。
+
+### ダウンロード
+
+| | ダウンロード | 必要なもの |
+|---|---|---|
+| **iOS アプリ** | [最新リリース](https://github.com/manjuu08/telas/releases/latest)の `.ipa` | iOS / iPadOS 16 以上、サイドロード |
+| **Android アプリ** | [最新リリース](https://github.com/manjuu08/telas/releases/latest)の `.apk` | Android 8.0 以上 |
+| **ユーザースクリプト** | [teikyo-bb.user.js](https://telas.manjuu.net/teikyo-bb.user.js) | Tampermonkey / Violentmonkey（PC）、Userscripts（Safari） |
+| **Web サイト** | [telas.manjuu.net](https://telas.manjuu.net) | ログイン不要 |
+
+SHA-256 はリリースの説明に、更新内容は [CHANGELOG](CHANGELOG.md)（中国語）にあります。
+
+### アプリの機能
+
+| 画面 | 機能 |
+|---|---|
+| **ホーム** | 締切の近い課題・PC 予約・今日の授業。ツール：バス混雑、PC 予約（座席図）、蔦友館メニュー、教員一覧、図書館、My Way、大学の AI チャットボット |
+| **時間割** | 週 / 月表示、教室・休講・補講・教室変更、課題の締切 |
+| **LMS** | 教材のプレビューと一括ダウンロード（ZIP 可）、講義ビデオ、問題演習、課題の提出 |
+| **CampusSquare** | 成績・GPA・卒業要件・出席・科目検索 |
+| **お知らせ** | LMS のお知らせ、課題、掲示板 |
+
+主な機能は iOS・Android 共通で、日本語 / English / 中文、ライト / ダークに対応しています。一度読んだ内容は保存され、次回はまず前回の内容が表示されます。
+
+図書館の予約・延長は、OPAC の Web ページで行ってください。
+
+### インストール
+
+<details>
+<summary><b>iOS</b></summary>
+
+1. `.ipa` をダウンロードします。署名がないので、**Sideloadly**（PC + USB）か **AltStore / SideStore** で自分の Apple ID を使って署名し、インストールします。
+2. 「設定 → プライバシーとセキュリティ」でデベロッパモードをオンにします。
+3. 無料の Apple ID で署名したアプリは 7 日で期限が切れるので、署名し直してください（AltStore は自動更新できます）。
+
+</details>
+
+<details>
+<summary><b>Android</b></summary>
+
+`.apk` を開き、「提供元不明のアプリ」を許可してインストールします。新しい版は上書きインストールでき、データは残ります。
+
+</details>
+
+<details>
+<summary><b>ユーザースクリプト</b></summary>
+
+1. PC は Tampermonkey か Violentmonkey、iPhone / iPad / Mac の Safari は Userscripts を入れます。
+2. <https://telas.manjuu.net/teikyo-bb.user.js> を開いてインストールします。以後は自動で更新されます。
+3. LMS を開くと、左メニューと各コースカードの ★ の隣にダウンロードボタンが出ます。学期とコースを選んで教材をまとめて保存でき（ZIP 可）、講義ビデオは再生ページから MP4 で保存できます。
+
+</details>
+
+### ログイン
+
+アプリには学籍番号・パスワードと、二段階認証の**シークレットキー**が必要です。
+
+1. [統合認証の設定](https://teikyo.ex-tic.com/idm/user/mfa_setting)を開き、「アプリ認証」を解除して設定し直します。
+2. 「シークレットキーをコピー」を押し、アプリのログイン画面に貼り付けます。
+3. 古いキーは使えなくなるので、お使いの認証アプリにも新しいキーを登録してください。
+
+### Web サイト
+
+| ページ | 内容 |
+|---|---|
+| [/bus](https://telas.manjuu.net/bus) | 八王子キャンパスのバス停混雑状況（3 方面、60 秒ごとに更新、7:00〜22:00） |
+| [/choyukan](https://telas.manjuu.net/choyukan) | 蔦友館食堂の週間メニュー |
+| [/teachers](https://telas.manjuu.net/teachers) | 八王子キャンパスの教員一覧（検索できます） |
+
+### プライバシー
+
+- 学籍番号・パスワード・シークレットキーは端末内だけに保存され（iOS のキーチェーン / Android Keystore で暗号化）、大学のシステムと大学が採用しているサービス（LMS・統合認証・図書館・PC 予約の Ist-Reserve）へのログインだけに使います。シークレットキーは端末内で認証コードを作るためのもので、送信しません。
+- 成績・時間割・課題などは、アプリが大学のシステムから直接読み取ります。作者のサーバーは経由しません。
+- **例外**：バス・メニュー・教員一覧は `telas.manjuu.net` と `bus.manjuu.net` から取得します。スクリプトのインストールと更新確認も `telas.manjuu.net` に接続します。アカウント情報は送りませんが、通常の Web サイトと同じく、サーバーから IP アドレスは見えます。
+
+このリポジトリにはインストールファイルと説明だけを置いています（ソースコードは非公開）。
