@@ -33,7 +33,7 @@
 | **Android アプリ** | [最新リリース](https://github.com/manjuu08/telas/releases/latest)の `.apk` | Android 8.0 以上 |
 | **ユーザースクリプト** | [teikyo-bb.user.js](https://github.com/manjuu08/telas/raw/main/teikyo-bb.user.js) | Tampermonkey / Violentmonkey（PC）、Userscripts（Safari） |
 
-SHA-256 はリリースの説明に、更新内容は [CHANGELOG](CHANGELOG.md)（中国語）にあります。
+SHA-256 はリリースの説明にあります。
 
 ## アプリの機能
 

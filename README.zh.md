@@ -33,7 +33,7 @@
 | **Android App** | [最新 Release](https://github.com/manjuu08/telas/releases/latest) 的 `.apk` | Android 8.0 以上 |
 | **油猴脚本** | [teikyo-bb.user.js](https://github.com/manjuu08/telas/raw/main/teikyo-bb.user.js) | Tampermonkey / Violentmonkey（电脑）、Userscripts（Safari） |
 
-SHA-256 校验值在 Release 说明里，更新内容见 [CHANGELOG](CHANGELOG.md)。
+SHA-256 校验值在 Release 说明里。
 
 ## App 能做什么
 

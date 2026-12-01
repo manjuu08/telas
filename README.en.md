@@ -33,7 +33,7 @@ An unofficial app for Teikyo University students that brings your timetable, LMS
 | **Android app** | `.apk` from the [latest release](https://github.com/manjuu08/telas/releases/latest) | Android 8.0 or later |
 | **Userscript** | [teikyo-bb.user.js](https://github.com/manjuu08/telas/raw/main/teikyo-bb.user.js) | Tampermonkey / Violentmonkey (desktop), Userscripts (Safari) |
 
-SHA-256 checksums are in the release notes. See the [CHANGELOG](CHANGELOG.md) (in Chinese) for what changed.
+SHA-256 checksums are in the release notes.
 
 ## App features
 
