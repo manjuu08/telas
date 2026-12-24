@@ -78,10 +78,12 @@ Download and open the `.apk`, and allow installing unknown apps when asked. New 
 
 ## Signing in
 
-1. Enter your student ID and LMS password in the app.
-2. Sign in to **T-Day** with your university Google account (once). The timetable, calendar, to-dos and notices come from it.
-3. Enter the CampusSquare guardian sign-in (the user name is "p" followed by your student ID). Grades and attendance are read with it.
-4. Notice text, the Download Center, the AI chatbot and course search need unified authentication. When a sign-in is needed the app shows a box: enter the 6-digit **verification code** from your authenticator app. The app signs in to the university with the ID and password stored on your device and that code (if your unified authentication password differs from your LMS one, a password field appears too).
+The app needs your student ID, password and the **secret key** for two-step verification.
+
+1. Open the [unified authentication settings](https://teikyo.ex-tic.com/idm/user/mfa_setting), remove アプリ認証 (app authentication) and set it up again.
+2. Tap シークレットキーをコピー (copy secret key) and paste the key into the app's sign-in screen.
+3. The old key stops working, so register the new one in your authenticator app too.
+4. Then sign in to **T-Day** with your university Google account (once). The timetable, calendar, to-dos and notices come from it.
 
 ## Website
 
@@ -93,8 +95,7 @@ Download and open the `.apk`, and allow installing unknown apps when asked. New 
 
 ## Privacy
 
-- Your student ID and passwords are stored only on your device (iOS Keychain / encrypted with Android Keystore) and are used only to sign in to university systems and services the university uses (LMS, CampusSquare, unified authentication, library, and Ist-Reserve for PC reservations).
-- Verification codes and the two-step key are not stored. The signed-in session (cookies) is kept encrypted on your device.
+- Your student ID, password and secret key are stored only on your device (iOS Keychain / encrypted with Android Keystore). The ID and password are used only to sign in to university systems and services the university uses (LMS, unified authentication, library, and Ist-Reserve for PC reservations). The secret key generates codes on your device and is never sent.
 - You sign in to T-Day on Google's own page. The app keeps only the T-Day tokens, encrypted on your device in the same way, and removes them when you sign out. Changes to to-dos, events and read status apply to T-Day.
 - The app reads grades, timetables, assignments and so on directly from the university's systems, not through the author's servers.
 - **Exceptions**: bus, menu and faculty data come from the author's servers, and the userscript checks for updates there. These requests carry no account information, but as with any website, the server can see your IP address.
