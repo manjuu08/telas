@@ -81,7 +81,7 @@ Download and open the `.apk`, and allow installing unknown apps when asked. New 
 1. Enter your student ID and LMS password in the app.
 2. Sign in to **T-Day** with your university Google account (once). The timetable, calendar, to-dos and notices come from it.
 3. Enter the CampusSquare guardian sign-in (the user name is "p" followed by your student ID). Grades and attendance are read with it.
-4. Notice text, the Download Center, the AI chatbot and course search need unified authentication. You type your ID, password and verification code yourself on **the university's own sign-in page**, which the app opens. The app never fills them in for you.
+4. Notice text, the Download Center, the AI chatbot and course search need unified authentication. When a sign-in is needed the app shows a box: enter the 6-digit **verification code** from your authenticator app. The app signs in to the university with the ID and password stored on your device and that code (if your unified authentication password differs from your LMS one, a password field appears too).
 
 ## Website
 
@@ -93,8 +93,8 @@ Download and open the `.apk`, and allow installing unknown apps when asked. New 
 
 ## Privacy
 
-- Your student ID and passwords are stored only on your device (iOS Keychain / encrypted with Android Keystore) and are used only to sign in to university systems and services the university uses (LMS, CampusSquare, library, and Ist-Reserve for PC reservations).
-- The unified authentication password and two-step key are not stored. You type them on the university's sign-in page; the app keeps only the resulting session (cookies), encrypted on your device.
+- Your student ID and passwords are stored only on your device (iOS Keychain / encrypted with Android Keystore) and are used only to sign in to university systems and services the university uses (LMS, CampusSquare, unified authentication, library, and Ist-Reserve for PC reservations).
+- Verification codes and the two-step key are not stored. The signed-in session (cookies) is kept encrypted on your device.
 - You sign in to T-Day on Google's own page. The app keeps only the T-Day tokens, encrypted on your device in the same way, and removes them when you sign out. Changes to to-dos, events and read status apply to T-Day.
 - The app reads grades, timetables, assignments and so on directly from the university's systems, not through the author's servers.
 - **Exceptions**: bus, menu and faculty data come from the author's servers, and the userscript checks for updates there. These requests carry no account information, but as with any website, the server can see your IP address.
