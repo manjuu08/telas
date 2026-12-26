@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name            TELAS (TEikyo Life & Academic Support)
 // @namespace       https://telas.manjuu.net
-// @version         1.0
+// @version         1.0.1
 // @description     在 LMS 加入一括下载：左侧导航和每张课程卡片（★ 旁边）的下载按钮打开右侧面板，按学期选课、批量下载文件和讲义视频，可打包 ZIP。纯本地运行：用你自己的浏览器和登录会话，作者收不到任何数据。支持 Tampermonkey / Violentmonkey（桌面）和 iOS / macOS Safari 的 Userscripts。
 // @description:zh-CN 在 LMS 加入一括下载：左侧导航和每张课程卡片（★ 旁边）的下载按钮打开右侧面板，按学期选课、批量下载文件和讲义视频，可打包 ZIP。纯本地运行：用你自己的浏览器和登录会话，作者收不到任何数据。支持 Tampermonkey / Violentmonkey（桌面）和 iOS / macOS Safari 的 Userscripts。
 // @description:ja  LMS に一括ダウンロードを追加：左メニューと各コースカード（★ の隣）のダウンロードボタンから右側のパネルを開き、学期・コースを選んで教材と講義ビデオをまとめて保存（ZIP 可）。すべてあなたのブラウザ内で、あなた自身のログインセッションを使って動作し、作者にデータが送られることは一切ありません。Tampermonkey / Violentmonkey（PC）と iOS / macOS Safari の Userscripts に対応。
@@ -50,12 +50,12 @@
   "use strict";
 
   // ---------------------------------------------------------------- 全局常量（必须最先 include）
-  // TELAS 网站（GitHub Pages）上脚本只当「桥」：替网页向 LMS 发只读请求。此时 ORIGIN 指向 LMS。
-  // 正式地址 telas.manjuu.net（Cloudflare Pages）；github.io 是备用地址
+  // TELAS 网站上脚本只广播「已安装」和版本号（modules/bridge.js），不做别的。
+  // 正式地址 telas.manjuu.net；github.io 是备用地址
   const ON_SITE = location.hostname === "telas.manjuu.net" ||
     (location.hostname === "manjuu08.github.io" && location.pathname.startsWith("/telas-site/"));
   const LMS = "https://lms2017.teikyo-u.ac.jp";
-  const ORIGIN = ON_SITE ? LMS : location.origin;
+  const ORIGIN = location.origin;
   const API = (p) => ORIGIN + p;
   const NAV_ID = "bbdl-nav";
   const PANEL_ID = "bbdl-panel";
@@ -234,7 +234,6 @@
 
   // ---------------------------------------------------------------- 数据层
   async function getJSON(url) {
-    if (ON_SITE) return gmJSON(url);
     const r = await fetch(url, { credentials: "include", headers: { Accept: "application/json" } });
     if (!r.ok) throw new Error("HTTP " + r.status);
     return r.json();
@@ -1468,97 +1467,12 @@
       document.body.appendChild(btn);
     }, 10000);
   }
-  // ================================================================ TELAS 网站的桥（telas.manjuu.net，备用 manjuu08.github.io/telas-site）
-  // 网站是静态页面，浏览器的 CORS 不让它直接访问 LMS；脚本的 GM 请求不受限制、还带着浏览器里 LMS 的登录状态，
-  // 所以由脚本替网页办事。只开放下面这几个只读操作，地址全部由脚本自己拼，网页不能让脚本访问任意网址。
-  // 协议：网页 → window.postMessage({ns, dir:"req", id, op, args})；脚本 → {ns, dir:"res", id, ok, data|error}，
-  //       扫描过程中另发 {ns, dir:"progress", id, text}；脚本就绪时广播 {ns, dir:"ready", version}。
-  function gmJSON(url) {
-    const gm = gmXhr();
-    if (!gm) return Promise.reject(Object.assign(new Error("no GM_xmlhttpRequest"), { code: "nogm" }));
-    return new Promise((resolve, reject) => {
-      const ret = gm({
-        method: "GET", url, responseType: "text", anonymous: false,
-        headers: { Accept: "application/json" },
-        onload: (res) => {
-          const text = res.responseText != null ? res.responseText : res.response;
-          if (res.status === 401 || res.status === 403 || /^\s*</.test(text || "")) {
-            return reject(Object.assign(new Error("not logged in"), { code: "auth" }));
-          }
-          if (res.status < 200 || res.status >= 300) return reject(Object.assign(new Error("HTTP " + res.status), { code: "http" }));
-          try { resolve(JSON.parse(text)); } catch (e) { reject(Object.assign(new Error("bad JSON"), { code: "http" })); }
-        },
-        onerror: () => reject(Object.assign(new Error("network"), { code: "net" })),
-        ontimeout: () => reject(Object.assign(new Error("timeout"), { code: "net" })),
-      });
-      if (ret && typeof ret.catch === "function") ret.catch(() => {});
-    });
-  }
-
-  const BB_ID = /^_\d+_\d+$/;
-  const needId = (v) => { if (!BB_ID.test(String(v || ""))) throw Object.assign(new Error("bad id"), { code: "args" }); return v; };
-  // 截止日期字段在不同版本里叫法不一，按顺序找
-  const dueOf = (c) => c.dueDate || (c.grading && c.grading.due) || c.due || c.dueDateTime || null;
-
-  const BRIDGE_OPS = {
-    async hello() {
-      const v = (typeof GM_info !== "undefined" && GM_info.script && GM_info.script.version) || "";
-      return { version: v };
-    },
-    async me() {
-      const me = await gmJSON(API("/learn/api/v1/users/me"));
-      return { name: [me.familyName, me.givenName].filter(Boolean).join(" ") || me.userName || "" };
-    },
-    async courses() {
-      return groupCourses(await getCourses());
-    },
-    async scan({ cid }, progress) {
-      needId(cid);
-      await gmJSON(API(`/learn/api/v1/courses/${cid}`)); // 先确认登录和权限，免得静默返回空树
-      return scanTree(cid, "ROOT", "", progress);
-    },
-    async columns({ cid }) {
-      needId(cid);
-      const data = await gmJSON(API(`/learn/api/v1/courses/${cid}/gradebook/columns?limit=1000`));
-      return (data.results || [])
-        .map((c) => ({ id: c.id, name: c.columnName || c.name || "", due: dueOf(c), contentId: c.contentId || null }))
-        .filter((c) => c.id && c.due);
-    },
-    async attempts({ cid, colId }) {
-      needId(cid); needId(colId);
-      const data = await gmJSON(API(`/learn/api/v1/courses/${cid}/gradebook/columns/${colId}/attempts?limit=100`));
-      return (data.results || []).map((a) => ({ status: a.status || "" }));
-    },
-    async file({ url, name }) {
-      // 只允许 LMS 上 /bbcswebdav/ 下的文件
-      const path = String(url || "").replace(LMS, "");
-      if (!path.startsWith("/bbcswebdav/")) throw Object.assign(new Error("bad url"), { code: "args" });
-      const blob = await fetchBlob(LMS + path, name || "");
-      return { buffer: await blob.arrayBuffer(), type: blob.type || "" };
-    },
-  };
-
+  // ================================================================ TELAS 网站的桥（telas.manjuu.net）
+  // 首页靠 ready 广播判断脚本是否已装、版本号多少。脚本不接受网页发来的任何请求。
   function initSiteBridge() {
-    const NS = "telas-bridge";
-    const post = (msg, transfer) => window.postMessage({ ns: NS, ...msg }, location.origin, transfer || []);
-    window.addEventListener("message", async (e) => {
-      // 只收同一页面（同源）发来的请求；自己发出的回复也会进来，按 dir 过滤
-      if (e.origin !== location.origin) return;
-      const d = e.data;
-      if (!d || d.ns !== NS || d.dir !== "req" || typeof d.op !== "string") return;
-      const fn = Object.prototype.hasOwnProperty.call(BRIDGE_OPS, d.op) ? BRIDGE_OPS[d.op] : null;
-      if (!fn) return post({ dir: "res", id: d.id, ok: false, error: { code: "op", message: "unknown op" } });
-      try {
-        const data = await fn(d.args || {}, (text) => post({ dir: "progress", id: d.id, text: String(text) }));
-        const transfer = data && data.buffer && data.buffer.byteLength != null ? [data.buffer] : [];
-        post({ dir: "res", id: d.id, ok: true, data }, transfer);
-      } catch (err) {
-        post({ dir: "res", id: d.id, ok: false, error: { code: err.code || "error", message: String(err.message || err) } });
-      }
-    });
-    BRIDGE_OPS.hello().then((h) => post({ dir: "ready", version: h.version }));
+    const version = (typeof GM_info !== "undefined" && GM_info.script && GM_info.script.version) || "";
+    window.postMessage({ ns: "telas-bridge", dir: "ready", version }, location.origin);
   }
-
   // ================================================================ 新版本检查
   // 脚本管理器自己也会按 @updateURL 更新，但什么时候查、有没有新版，用户看不到。
   // 这里最多每 6 小时取一次线上脚本的 @version，比当前装的新就在 TELAS 的导航项上加红点、
